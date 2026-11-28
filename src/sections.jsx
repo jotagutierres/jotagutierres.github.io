@@ -148,16 +148,6 @@ function About() {
             </div>
           </div>
 
-          <p className="about__proof">{pt ? <>
-            No ar: sites de clientes com checkout e pagamento, um blog com deploy contínuo, landing pages,
-            bots de Discord, um sistema financeiro interno e pipelines que produzem posts e vídeos com agentes
-            de IA (Remotion, Playwright). Publicados no Cloudflare Pages e no GitHub&nbsp;Pages.
-          </> : <>
-            Live right now: client sites with checkout and payments, a blog with continuous deploy, landing
-            pages, Discord bots, an internal finance system and pipelines that produce posts and videos with
-            AI agents (Remotion, Playwright). Shipped on Cloudflare Pages and GitHub&nbsp;Pages.
-          </>}</p>
-
           <dl className="about__facts">
             <div><dt>{pt ? "anos em produto" : "years in product"}</dt><dd>6+</dd></div>
             <div><dt>{pt ? "projetos lançados" : "shipped projects"}</dt><dd>40+</dd></div>
