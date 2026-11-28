@@ -6,10 +6,12 @@ function App() {
 
   React.useEffect(() => {
     const pt = locale === "pt";
-    document.title = pt ? "Carlos Gutierres — Designer de Produto" : "Carlos Gutierres — Product Designer";
+    document.title = pt
+      ? "Carlos Gutierres — Product Engineer · Design Engineer e Desenvolvedor Full-Stack"
+      : "Carlos Gutierres — Product Engineer · Design Engineer & Full-Stack Developer";
     document.querySelector('meta[name="description"]')?.setAttribute("content", pt
-      ? "Carlos Gutierres é designer de produto em São Paulo e atualmente designer sênior de produto na VML Brasil."
-      : "Carlos Gutierres is a product designer in São Paulo, currently Senior Product Designer at VML Brazil.");
+      ? "Carlos Gutierres é product engineer em São Paulo: desenha e constrói produtos digitais, do Figma ao deploy. Atualmente, designer sênior de produto na VML Brasil."
+      : "Carlos Gutierres is a product engineer in São Paulo who designs and builds digital products, from Figma to production. Currently Senior Product Designer at VML Brazil.");
   }, [locale]);
 
   React.useEffect(() => {

@@ -94,7 +94,7 @@ function SiteNav({ base = "" }) {
   return (
     <nav className={`nav${scrolled ? " -scrolled" : ""}${hidden ? " -hidden" : ""}`} aria-label={locale === "pt" ? "Navegação principal" : "Main"}>
       <a href={base ? SiteI18n.link(home) : "#top"} className="nav__brand">
-        Carlos Gutierres<span className="nav__role">{locale === "pt" ? "Designer de produto" : "Product designer"}</span>
+        Carlos Gutierres<span className="nav__role">Product engineer</span>
       </a>
       <div className="nav__links">
         {navItems.map(({ id, label, optional }) => (
@@ -119,7 +119,7 @@ function SiteFooter() {
   return (
     <footer className="footer">
       <span>© 2026 Carlos Gutierres</span>
-      <span>{locale === "pt" ? "Designer de produto em São Paulo" : "Product designer in São Paulo"}</span>
+      <span>{locale === "pt" ? "Product engineer em São Paulo" : "Product engineer in São Paulo"}</span>
       <a href="#top">{locale === "pt" ? "Voltar ao topo" : "Back to top"}</a>
     </footer>
   );

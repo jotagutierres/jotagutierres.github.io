@@ -1,6 +1,8 @@
-# Carlos Gutierres — Product Designer
+# Carlos Gutierres — Product Engineer
 
-Personal portfolio · São Paulo, BR
+Design Engineer & Full-Stack Developer · São Paulo, BR
+
+I design and build digital products end to end, from Figma to production.
 
 **Live:** [jotagutierres.github.io](https://jotagutierres.github.io)
 

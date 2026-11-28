@@ -11,31 +11,33 @@ function Hero() {
     <header className="hero">
       <h1 className="hero__title">
         {pt ? <>
-        <span className="mask-line"><span>Design de</span></span>
-        <span className="mask-line -indent"><span><span className="hero__face"><img src="images/carlos.jpg" alt="" width="520" height="520" /></span><span className="serif">produto.</span></span></span>
-        <span className="mask-line"><span>Interfaces</span></span>
-        <span className="mask-line -indent-sm"><span><span className="serif">calmas</span> e <span className="accent">úteis.</span></span></span>
+        <span className="mask-line"><span>Product</span></span>
+        <span className="mask-line -indent"><span><span className="hero__face"><img src="images/carlos.jpg" alt="" width="520" height="520" /></span><span className="serif">engineer.</span></span></span>
+        <span className="mask-line"><span>Do <span className="serif">Figma</span></span></span>
+        <span className="mask-line -indent-sm"><span>ao <span className="accent">deploy.</span></span></span>
         </> : <>
         <span className="mask-line"><span>Product</span></span>
         <span className="mask-line -indent"><span>
           <span className="hero__face"><img src="images/carlos.jpg" alt="" width="520" height="520" /></span>
-          <span className="serif">designer</span>
+          <span className="serif">engineer</span>
         </span></span>
-        <span className="mask-line"><span>building <span className="serif">calm,</span></span></span>
-        <span className="mask-line -indent-sm"><span>useful <span className="accent">interfaces.</span></span></span>
+        <span className="mask-line"><span>from <span className="serif">Figma</span></span></span>
+        <span className="mask-line -indent-sm"><span>to <span className="accent">production.</span></span></span>
         </>}
       </h1>
 
       <div className="hero__lead enter">
         <div className="hero__intro">
           <p className="intro">{pt ? <>
-            Sou <strong>Carlos Gutierres</strong>, designer de produto em São Paulo. Há mais de 6 anos crio
-            produtos digitais para Ford, Coral e Grupo Silvio Santos.{" "}
-            <span className="muted">Atualmente, sou designer sênior de produto na VML Brasil.</span>
+            Sou <strong>Carlos Gutierres</strong>, product engineer em São Paulo. Desenho e construo produtos
+            de ponta a ponta: interface, front-end, back-end e deploy, com agentes de IA no fluxo. Há mais
+            de 6 anos crio produtos para Ford, Coral e Grupo Silvio Santos.{" "}
+            <span className="muted">Atualmente, sou designer sênior de produto na VML&nbsp;Brasil.</span>
           </> : <>
-            I'm <strong>Carlos Gutierres</strong>, a product designer in São Paulo. For 6+ years I've
-            shaped digital products for Ford, Coral and the Silvio Santos Group.{" "}
-            <span className="muted">Currently Senior Product Designer at VML Brazil.</span>
+            I'm <strong>Carlos Gutierres</strong>, a product engineer in São Paulo. I design and build
+            products end to end: interface, front end, back end and deploy, with AI agents in the workflow.
+            For 6+ years I've shaped digital products for Ford, Coral and the Silvio Santos Group.{" "}
+            <span className="muted">Currently Senior Product Designer at VML&nbsp;Brazil.</span>
           </>}</p>
           <div className="ctas">
             <a href="#work" className="btn -primary">{pt ? "Ver projetos selecionados" : "View selected work"}</a>

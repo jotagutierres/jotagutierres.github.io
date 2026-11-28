@@ -17,7 +17,7 @@ Present selected product design projects, experience, and a way to contact Carlo
 - A root `404.html` handles missing URLs on GitHub Pages.
 
 ## Brand Commitments
-- Carlos Gutierres, Product Designer in São Paulo.
+- Carlos Gutierres, Product Engineer (Design Engineer & Full-Stack Developer) in São Paulo.
 - Existing portfolio identity and content are the authority for extensions.
 
 ## Evidence on Hand
