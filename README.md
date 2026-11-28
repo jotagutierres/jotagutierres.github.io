@@ -2,7 +2,7 @@
 
 Design Engineer & Full-Stack Developer · São Paulo, BR
 
-I design and build digital products end to end, from Figma to production.
+I design and build digital products end to end: interface, front end, back end and deploy.
 
 **Live:** [jotagutierres.github.io](https://jotagutierres.github.io)
 

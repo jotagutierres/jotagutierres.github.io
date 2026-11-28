@@ -200,9 +200,6 @@ img { display: block; max-width: 100%; }
   .nav__links { gap: 6px; }
   .nav__links .nav__cta { padding-inline: 8px; }
 }
-@media (max-width: 560px) {
-  html[lang="pt-BR"] .hero__title { font-size: clamp(42px, 10.6vw, 60px); }
-}
 
 /* -------- BTN -------- */
 .btn {
@@ -254,6 +251,14 @@ a:hover > .arrow, a:hover .arrow { transform: translate(2px, -2px); }
 .hero__title .accent { color: var(--accent); }
 .hero__title .-indent { padding-left: 1.5em; }
 .hero__title .-indent-sm { padding-left: 0.6em; }
+/* subtitle lines inside the h1: same reveal, lighter and smaller */
+.hero__title .-sub {
+  font-size: 0.4em;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.hero__title .mask-line:not(.-sub) + .-sub { margin-top: 0.45em; }
 
 /* portrait set into the line like a word */
 .hero__face {

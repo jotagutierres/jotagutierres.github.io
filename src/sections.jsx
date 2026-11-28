@@ -9,21 +9,15 @@ function Hero() {
   const latest = PROJECTS[0];
   return (
     <header className="hero">
+      {/* Job titles stay in English in both locales, as used in the market. */}
       <h1 className="hero__title">
-        {pt ? <>
-        <span className="mask-line"><span>Product</span></span>
-        <span className="mask-line -indent"><span><span className="hero__face"><img src="images/carlos.jpg" alt="" width="520" height="520" /></span><span className="serif">engineer.</span></span></span>
-        <span className="mask-line"><span>Do <span className="serif">Figma</span></span></span>
-        <span className="mask-line -indent-sm"><span>ao <span className="accent">deploy.</span></span></span>
-        </> : <>
         <span className="mask-line"><span>Product</span></span>
         <span className="mask-line -indent"><span>
           <span className="hero__face"><img src="images/carlos.jpg" alt="" width="520" height="520" /></span>
-          <span className="serif">engineer</span>
+          <span className="serif">engineer.</span>
         </span></span>
-        <span className="mask-line"><span>from <span className="serif">Figma</span></span></span>
-        <span className="mask-line -indent-sm"><span>to <span className="accent">production.</span></span></span>
-        </>}
+        <span className="mask-line -sub"><span>Design engineer <span className="serif">&amp;</span></span></span>
+        <span className="mask-line -sub"><span>full-stack <span className="accent">developer.</span></span></span>
       </h1>
 
       <div className="hero__lead enter">
