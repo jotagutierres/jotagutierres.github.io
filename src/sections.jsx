@@ -26,12 +26,12 @@ function Hero() {
             Sou <strong>Carlos Gutierres</strong>, product engineer em São Paulo. Desenho e construo produtos
             de ponta a ponta: interface, front-end, back-end e deploy, com agentes de IA no fluxo. Há mais
             de 6 anos crio produtos para Ford, Coral e Grupo Silvio Santos.{" "}
-            <span className="muted">Atualmente, sou designer sênior de produto na VML&nbsp;Brasil.</span>
+            <span className="muted">Hoje estou na VML Brasil, nos produtos digitais da&nbsp;Ford.</span>
           </> : <>
             I'm <strong>Carlos Gutierres</strong>, a product engineer in São Paulo. I design and build
             products end to end: interface, front end, back end and deploy, with AI agents in the workflow.
             For 6+ years I've shaped digital products for Ford, Coral and the Silvio Santos Group.{" "}
-            <span className="muted">Currently Senior Product Designer at VML&nbsp;Brazil.</span>
+            <span className="muted">Currently at VML Brazil, working on Ford's digital&nbsp;products.</span>
           </>}</p>
           <div className="ctas">
             <a href="#work" className="btn -primary">{pt ? "Ver projetos selecionados" : "View selected work"}</a>
@@ -92,7 +92,7 @@ function About() {
   return (
     <section id="about" className="section" aria-labelledby="about-title">
       <div className="section__head">
-        <h2 id="about-title" className="section__title">{pt ? "Designer desde 2007" : "A designer since 2007"}</h2>
+        <h2 id="about-title" className="section__title">{pt ? "Desenho desde 2007. Hoje, também construo" : "Designing since 2007. Now I build it too"}</h2>
       </div>
 
       <div className="about">
@@ -110,21 +110,53 @@ function About() {
           {pt ? <>
           <p>Começou em 2006 ou 2007, quando eu tinha nove ou dez anos. Precisava de uma assinatura para um fórum de campeonato de Pokémon, então abri o Photoshop pela primeira vez.</p>
           <p><span className="muted">Desde então, nunca parei de criar.</span> Vinte anos depois, o que mais gosto continua igual: transformar uma ideia vaga em algo que as pessoas possam usar.</p>
-          <p>Hoje trabalho com <strong>design de produto</strong>: interfaces, fluxos e os sistemas por trás deles, em produtos nos quais o complexo precisa parecer simples.</p>
+          <p>Por muito tempo, meu trabalho terminava no layout. Hoje vai até o ar: <strong>interface, front-end, back-end, banco de dados e deploy</strong>. Agentes de IA fazem parte do fluxo. Eles cuidam do repetitivo, e eu fico com as&nbsp;decisões.</p>
           </> : <>
           <p>
             It started in 2006 or 2007, when I was nine or ten. I needed a forum signature for a
             Pokémon championship, so I opened Photoshop for the first time.
           </p>
           <p>
-            <span className="muted">I've been designing ever since.</span> Twenty years on, the part
+            <span className="muted">I've been making things ever since.</span> Twenty years on, the part
             I enjoy most hasn't changed: taking a vague idea and turning it into something people can use.
           </p>
           <p>
-            Today I work in <strong>product design</strong>: interfaces, flows and the systems behind
-            them, for products where the complicated parts need to feel obvious.
+            For years, my work stopped at the design file. Now it goes all the way to production:{" "}
+            <strong>interface, front end, back end, database and deploy</strong>. AI agents are part of
+            the workflow. They handle the repetitive work, so I can focus on the&nbsp;decisions.
           </p>
           </>}
+
+          <div className="about__skills">
+            <div>
+              <h3>Design</h3>
+              <ul>
+                {(pt
+                  ? ["Design de produto", "UX e UX writing", "Design systems", "Protótipos"]
+                  : ["Product design", "UX and UX writing", "Design systems", "Prototyping"]
+                ).map((s) => <li key={s}>{s}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h3>{pt ? "Engenharia" : "Engineering"}</h3>
+              <ul>
+                {(pt
+                  ? ["Front-end em React", "Back-end e APIs", "Banco de dados", "Deploy e CI", "Automação e agentes de IA"]
+                  : ["React front end", "Back end and APIs", "Databases", "Deploy and CI", "Automation and AI agents"]
+                ).map((s) => <li key={s}>{s}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <p className="about__proof">{pt ? <>
+            No ar: sites de clientes com checkout e pagamento, um blog com deploy contínuo, landing pages,
+            bots de Discord, um sistema financeiro interno e pipelines que produzem posts e vídeos com agentes
+            de IA (Remotion, Playwright). Publicados no Cloudflare Pages e no GitHub&nbsp;Pages.
+          </> : <>
+            Live right now: client sites with checkout and payments, a blog with continuous deploy, landing
+            pages, Discord bots, an internal finance system and pipelines that produce posts and videos with
+            AI agents (Remotion, Playwright). Shipped on Cloudflare Pages and GitHub&nbsp;Pages.
+          </>}</p>
 
           <dl className="about__facts">
             <div><dt>{pt ? "anos em produto" : "years in product"}</dt><dd>6+</dd></div>
@@ -177,7 +209,7 @@ function Clients() {
   const pt = SiteI18n.useLocale() === "pt";
   return (
     <section className="clients" aria-labelledby="clients-title">
-      <h2 id="clients-title" className="clients__title">{pt ? "Marcas para as quais criei" : "Brands I've designed for"}</h2>
+      <h2 id="clients-title" className="clients__title">{pt ? "Marcas com quem trabalhei" : "Brands I've worked with"}</h2>
       <ul className="clients__list">
         {CLIENTS.map((c) => <li key={c}>{c}</li>)}
       </ul>
@@ -192,7 +224,7 @@ function Contact() {
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" className="contact__title">
         {pt ? "Tem uma ideia?" : "Have an idea?"}<br/>
-        <span className="serif">{pt ? "Vamos criar juntos." : "Let's build it."}</span>
+        <span className="serif">{pt ? "Vamos construir juntos." : "Let's build it."}</span>
       </h2>
 
       <a href={`mailto:${EMAIL}`} className="contact__mail">
