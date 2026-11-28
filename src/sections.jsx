@@ -14,10 +14,10 @@ function Hero() {
         <span className="mask-line"><span>Product</span></span>
         <span className="mask-line -indent"><span>
           <span className="hero__face"><img src="images/carlos.jpg" alt="" width="520" height="520" /></span>
-          <span className="serif">engineer.</span>
+          <span className="serif">engineer</span>
         </span></span>
-        <span className="mask-line -sub"><span>Design engineer <span className="serif">&amp;</span></span></span>
-        <span className="mask-line -sub"><span>full-stack <span className="accent">developer.</span></span></span>
+        <span className="mask-line -sub"><span><span className="serif">+</span> design engineer</span></span>
+        <span className="mask-line -sub"><span><span className="serif">&amp;</span> full-stack <span className="accent">dev.</span></span></span>
       </h1>
 
       <div className="hero__lead enter">

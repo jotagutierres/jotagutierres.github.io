@@ -226,17 +226,15 @@ img { display: block; max-width: 100%; }
 a:hover > .arrow, a:hover .arrow { transform: translate(2px, -2px); }
 
 /* -------- HERO -------- */
-/* The hero fills the first screen: headline in the upper field, intro and the
-   latest case pinned to the bottom edge, so everything lands above the fold. */
+/* Headline then intro, with a fixed rhythm between them instead of stretching
+   the hero to the viewport (which left a hole under the headline). */
 .hero {
-  min-height: 100svh;
   padding: calc(var(--nav-h) + clamp(32px, 7vh, 96px)) var(--gutter) clamp(32px, 5vh, 64px);
   max-width: var(--maxw);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
+  gap: clamp(48px, 8vh, 88px);
 }
 .hero__title {
   font-weight: 500;
@@ -251,14 +249,13 @@ a:hover > .arrow, a:hover .arrow { transform: translate(2px, -2px); }
 .hero__title .accent { color: var(--accent); }
 .hero__title .-indent { padding-left: 1.5em; }
 .hero__title .-indent-sm { padding-left: 0.6em; }
-/* subtitle lines inside the h1: same reveal, lighter and smaller */
+/* secondary title lines inside the h1: same reveal, smaller */
 .hero__title .-sub {
-  font-size: 0.4em;
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: 0.56em;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
-.hero__title .mask-line:not(.-sub) + .-sub { margin-top: 0.45em; }
+.hero__title .mask-line:not(.-sub) + .-sub { margin-top: 0.25em; }
 
 /* portrait set into the line like a word */
 .hero__face {
@@ -322,7 +319,7 @@ a:hover > .arrow, a:hover .arrow { transform: translate(2px, -2px); }
 .hero__latest:hover .t { color: var(--accent); }
 
 @media (max-width: 900px) {
-  .hero { min-height: 0; padding: calc(var(--nav-h) + 56px) var(--gutter) 72px; gap: 48px; }
+  .hero { min-height: 0; padding: calc(var(--nav-h) + 56px) var(--gutter) 72px; gap: 36px; }
   .hero__title .-indent { padding-left: 0.9em; }
   .hero__title .-indent-sm { padding-left: 0; }
   .hero__lead { grid-template-columns: 1fr; gap: 40px; }
