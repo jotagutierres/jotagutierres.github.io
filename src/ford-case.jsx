@@ -1,4 +1,8 @@
-/* global React, ReactDOM, CaseShell, CaseHero, CaseNext, ArrowUpRight */
+import React from "react";
+import { CaseShell, CaseHero, CaseNext } from "./case-study.jsx";
+import { ArrowUpRight } from "./primitives.jsx";
+import { useLocale } from "./i18n.js";
+import { FORD_CASE_PT } from "./ford-case-pt.js";
 // Ford Connected Vehicle Activation — full custom case study page
 
 const FIGMA_URL = "https://www.figma.com/proto/aHFrQUVyP1RiSescB4EiXd/ford-case?node-id=141-778&viewport=335%2C60%2C0.05&t=ZgZPuq5gECGSujMi-1&scaling=contain&content-scaling=fixed&page-id=1%3A46";
@@ -38,7 +42,7 @@ function localizeFord(node) {
   if (Array.isArray(node)) return node.map(localizeFord);
   if (typeof node === "string") {
     const key = node.trim().replace(/\s+/g, " ");
-    const translated = window.FORD_CASE_PT[key] || (/^[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:%|pp)?$/.test(key)
+    const translated = FORD_CASE_PT[key] || (/^[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:%|pp)?$/.test(key)
       ? key.replace(/,/g, "\u0000").replace(/\./g, ",").replace(/\u0000/g, ".")
       : null);
     return translated ? node.replace(node.trim(), translated) : node;
@@ -52,7 +56,7 @@ function localizeFord(node) {
 }
 
 function PrototypeLink({ end }) {
-  const pt = SiteI18n.useLocale() === "pt";
+  const pt = useLocale() === "pt";
   return (
     <div className={`cs-figma${end ? " -end" : ""}`}>
       <a href={FIGMA_URL} target="_blank" rel="noopener">
@@ -67,8 +71,8 @@ function PrototypeLink({ end }) {
   );
 }
 
-function FordCase() {
-  const locale = SiteI18n.useLocale();
+export function FordCase() {
+  const locale = useLocale();
   const page = (
     <CaseShell>
       <CaseHero
@@ -78,9 +82,13 @@ function FordCase() {
           ["Year", "2024"],
           ["Scope", "Strategy · CRM · UX writing · Push"],
         ]}
+        titlePrefix="FordPass CRM: "
         title={<>Driving connected<br/>vehicle <span className="serif">activation</span><br/>in Brazil.</>}
         lead="Two CRM journeys, a push cadence and in-app UX writing, built from scratch to move Ford owners from app download to full modem activation."
         leadMuted="The features were already there. What was missing was anyone telling owners how to turn them on."
+        summary={locale === "pt"
+          ? "Meu papel: designer de produto, de ponta a ponta. O resultado: ativação completa do modem de 11,3% para 16,5% e 43% menos chamados de suporte sobre ativação."
+          : "My role: Product Designer, end to end. The result: full modem activation up from 11.3% to 16.5% and 43% fewer activation support requests."}
       />
 
       <PrototypeLink />
@@ -356,11 +364,9 @@ function FordCase() {
 
       <PrototypeLink end />
 
-      <CaseNext next={{ name: "FordPass®", href: "fordpass.html" }} />
+      <CaseNext next={{ name: "FordPass®", href: "/work/fordpass.html" }} />
     </CaseShell>
   );
   return locale === "pt" ? localizeFord(page) : page;
 }
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<FordCase />);

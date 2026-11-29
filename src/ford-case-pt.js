@@ -1,5 +1,5 @@
 /* Text-node translations for the custom FordPass CRM case layout. */
-window.FORD_CASE_PT = {
+export const FORD_CASE_PT = {
   "Client": "Cliente",
   "Role": "Função",
   "Year": "Ano",

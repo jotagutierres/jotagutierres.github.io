@@ -1,8 +1,8 @@
-/* global React */
-const { useEffect, useState } = React;
+import { useEffect, useState } from "react";
+import { link, setLocale, useLocale } from "./i18n.js";
 
 /* ============ page entrance: headline lines rise out of their masks, then the rest follows ============ */
-function useHeroReveal() {
+export function useHeroReveal() {
   useEffect(() => {
     const lines = document.querySelectorAll(".mask-line, .enter");
     // two frames so the hidden state paints before the transition starts
@@ -14,27 +14,27 @@ function useHeroReveal() {
 }
 
 /* ============ icons ============ */
-const ArrowUpRight = ({ size = 14 }) => (
+export const ArrowUpRight = ({ size = 14 }) => (
   <svg className="arrow" width={size} height={size} viewBox="0 0 14 14" fill="none" aria-hidden="true">
     <path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>
 );
 
-const ArrowLeft = ({ size = 14 }) => (
+export const ArrowLeft = ({ size = 14 }) => (
   <svg className="arrow-left" width={size} height={size} viewBox="0 0 14 14" fill="none" aria-hidden="true">
     <path d="M12 7H2M2 7L6.5 2.5M2 7L6.5 11.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>
 );
 
-function LanguageSwitch() {
-  const locale = SiteI18n.useLocale();
+export function LanguageSwitch() {
+  const locale = useLocale();
   return (
     <div className="lang-switch" role="group" aria-label={locale === "pt" ? "Idioma" : "Language"}>
       {["en", "pt"].map((value) => (
         <button key={value} type="button" lang={value === "pt" ? "pt-BR" : "en"}
           aria-label={value === "pt" ? "Português" : "English"}
           aria-pressed={locale === value}
-          onClick={() => SiteI18n.setLocale(value)}>{value.toUpperCase()}</button>
+          onClick={() => setLocale(value)}>{value.toUpperCase()}</button>
       ))}
     </div>
   );
@@ -69,11 +69,10 @@ function useNavScroll() {
 }
 
 /* ============ nav (home tracks the active section; case pages link home) ============ */
-function SiteNav({ base = "" }) {
-  const locale = SiteI18n.useLocale();
+export function SiteNav({ onCase = false }) {
+  const locale = useLocale();
   const [active, setActive] = useState("");
   const { scrolled, hidden } = useNavScroll();
-  const home = base ? `${base}index.html` : "";
   const navItems = [
     { id: "work", label: locale === "pt" ? "Projetos" : "Work" },
     { id: "about", label: locale === "pt" ? "Sobre" : "About" },
@@ -81,7 +80,7 @@ function SiteNav({ base = "" }) {
   ];
 
   useEffect(() => {
-    if (base) return;
+    if (onCase) return;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
     }, { rootMargin: "-40% 0px -55% 0px" });
@@ -89,18 +88,18 @@ function SiteNav({ base = "" }) {
       const el = document.getElementById(id); if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, [base]);
+  }, [onCase]);
 
   return (
     <nav className={`nav${scrolled ? " -scrolled" : ""}${hidden ? " -hidden" : ""}`} aria-label={locale === "pt" ? "Navegação principal" : "Main"}>
-      <a href={base ? SiteI18n.link(home) : "#top"} className="nav__brand">
+      <a href={onCase ? link("/") : "#top"} className="nav__brand">
         Carlos Gutierres<span className="nav__role">Product engineer</span>
       </a>
       <div className="nav__links">
         {navItems.map(({ id, label, optional }) => (
           <a
             key={id}
-            href={base ? SiteI18n.link(`${home}#${id}`) : `#${id}`}
+            href={onCase ? link(`/#${id}`) : `#${id}`}
             className={[active === id ? "-active" : "", optional ? "-optional" : "", id === "about" ? "-hide-narrow" : "", id === "work" ? "-hide-compact" : ""].join(" ").trim() || undefined}
             aria-current={active === id ? "true" : undefined}
           >
@@ -108,14 +107,14 @@ function SiteNav({ base = "" }) {
           </a>
         ))}
         <LanguageSwitch />
-        <a href={base ? SiteI18n.link(`${home}#contact`) : "#contact"} className="nav__cta">{locale === "pt" ? "Contato" : "Contact"}</a>
+        <a href={onCase ? link("/#contact") : "#contact"} className="nav__cta">{locale === "pt" ? "Contato" : "Contact"}</a>
       </div>
     </nav>
   );
 }
 
-function SiteFooter() {
-  const locale = SiteI18n.useLocale();
+export function SiteFooter() {
+  const locale = useLocale();
   return (
     <footer className="footer">
       <span>© 2026 Carlos Gutierres</span>
@@ -125,4 +124,3 @@ function SiteFooter() {
   );
 }
 
-Object.assign(window, { useHeroReveal, ArrowUpRight, ArrowLeft, SiteNav, SiteFooter, LanguageSwitch });

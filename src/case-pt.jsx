@@ -1,11 +1,11 @@
 /* Portuguese editorial copy for the four shared case-study pages. */
-const CASE_PT = {
+export const CASE_PT = {
   fordpass: {
-    pageTitle: "FordPass® — Carlos Gutierres",
     role: "Designer de produto",
     scope: "Aplicativo móvel · Design system",
     title: <>FordPass®, <span className="serif">uma experiência</span> conectada.</>,
     lead: <>Redesenhei a experiência diária de quem usa o FordPass no Brasil, da partida remota ao agendamento de serviços.</>,
+    summary: "Meu papel: designer de produto. O resultado: 42% menos toques para agendar um serviço, onboarding 3× mais rápido e nota 4,6/5 na loja de apps.",
     coverAlt: "Telas do aplicativo FordPass",
     context: [
       "O FordPass é o aplicativo global da Ford para proprietários de veículos. No Brasil, reúne comandos remotos, informações do carro, agendamento de serviços, contato com concessionárias e benefícios em um só lugar.",
@@ -40,14 +40,15 @@ const CASE_PT = {
       "O mais difícil foi alinhar uma equipe global, o marketing regional e a rede de concessionárias sobre o significado da tela inicial. Quando concordamos que ela deveria servir primeiro ao motorista, muitas decisões de design se resolveram.",
       "<span class='muted'>Ainda começo meus projetos assim: listo o que as pessoas estão tentando fazer e, a partir daí, volto para a interface.</span>",
     ],
-    next: { name: "Coral Brasil", href: "coral.html" },
+    next: { name: "Coral Brasil", href: "/work/coral.html" },
   },
   coral: {
-    pageTitle: "Coral Brasil — Carlos Gutierres",
     role: "Designer de produto",
     scope: "Landing pages · Design para web",
     title: <>70 anos de <span className="serif">cor.</span></>,
     lead: <>Landing pages de produtos para a Coral, uma das marcas de tintas mais conhecidas do Brasil, construídas em um sistema visual conduzido pela cor.</>,
+    summary: "Meu papel: designer de produto. O resultado: 12+ páginas de produto em um só sistema, 60% menos tempo até o lançamento e sessões 28% mais longas.",
+    titlePrefix: "Coral Brasil: ",
     coverAlt: "Designs de landing pages de produtos Coral",
     context: [
       "A Coral pinta casas brasileiras desde 1954, e seu nome é conhecido em todo o país. No digital, porém, a presença havia virado um mosaico: páginas inconsistentes, linguagens visuais diferentes e campanhas de produto sempre começando do zero.",
@@ -84,12 +85,12 @@ const CASE_PT = {
     ],
   },
   telesena: {
-    pageTitle: "Tele Sena — Carlos Gutierres",
     client: "Grupo Silvio Santos",
     role: "Designer sênior de produto",
     scope: "Design system · Plataforma web",
     title: <>Tele Sena, um <span className="serif">sistema</span> reconstruído.</>,
     lead: <>Reestruturei o design system por trás de um dos títulos de capitalização mais conhecidos do Brasil, reunindo resultados, resgates e compras em um só lugar.</>,
+    summary: "Meu papel: designer sênior de produto, liderando a reestruturação. O resultado: 400+ artefatos auditados em uma única fonte de verdade e entregas 55% mais rápidas.",
     coverAlt: "Telas da plataforma Tele Sena",
     context: [
       "A Tele Sena é um título de capitalização de pagamento único lançado pelo Grupo Silvio Santos em novembro de 1991. Milhões de pessoas o usam para conferir resultados, resgatar prêmios e participar de sorteios semanais.",
@@ -126,11 +127,11 @@ const CASE_PT = {
     ],
   },
   ranger: {
-    pageTitle: "Ranger Scroll Drive — Carlos Gutierres",
     role: "Designer de UI / UX",
     scope: "Campanha interativa",
     title: <>Ranger Scroll <span className="serif">Drive.</span></>,
     lead: <>Durante o isolamento, ninguém podia testar a nova Ranger. Criamos então um test-drive no navegador, conduzido pela rolagem da página.</>,
+    summary: "Meu papel: designer de UI / UX. O resultado: 4,2 min de tempo médio na página, 310% acima da referência da campanha.",
     coverAlt: "Ford Ranger atravessando terrenos na experiência Scroll Drive",
     context: [
       "Os anos de 2020 e 2021 mudaram a forma de comprar carros. As lojas fecharam, os test-drives pararam e o caminho habitual do anúncio à concessionária deixou de funcionar. A Ford Brasil precisava lançar uma nova Ranger sem poder colocá-la nas mãos das pessoas.",
@@ -167,4 +168,3 @@ const CASE_PT = {
   },
 };
 
-window.CASE_PT = CASE_PT;

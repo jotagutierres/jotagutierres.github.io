@@ -10,9 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=12" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/404.css" />
-  <script src="/src/i18n.js"></script>
 </head>
 <body>
   <a class="not-found__skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -52,8 +54,15 @@
       en: { skip: "Skip to content", work: "Work", about: "About", experience: "Experience", contact: "Contact", role: "Product engineer", titleStart: "A little ", titleEnd: "off course.", description: "The page you’re looking for isn’t here. Let’s get you back to the good stuff.", home: "Back to home", projects: "Explore selected work", footer: "Product engineer in São Paulo" },
       pt: { skip: "Pular para o conteúdo", work: "Projetos", about: "Sobre", experience: "Experiência", contact: "Contato", role: "Product engineer", titleStart: "Fora da ", titleEnd: "rota.", description: "A página que você procura não está aqui. Vamos voltar aos projetos.", home: "Voltar ao início", projects: "Ver projetos selecionados", footer: "Product engineer em São Paulo" },
     };
+    const languageKey = "carlos-portfolio-language";
+    let locale = (() => {
+      if (/^\/pt(\/|$)/.test(location.pathname)) return "pt";
+      try { const saved = localStorage.getItem(languageKey); if (saved === "en" || saved === "pt") return saved; } catch (_) { /* storage may be unavailable */ }
+      return /^pt/i.test(navigator.language || "") ? "pt" : "en";
+    })();
+    const homeLinks = [...document.querySelectorAll("a[href^='/']")].map((link) => [link, link.getAttribute("href")]);
     function update404() {
-      const locale = SiteI18n.getLocale();
+      document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
       const copy = copy404[locale];
       document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = copy[node.dataset.i18n]; });
       document.querySelector(".nav__role").textContent = copy.role;
@@ -63,12 +72,15 @@
       document.querySelector("h1").setAttribute("aria-label", locale === "pt" ? "Erro 404" : "Error 404");
       document.querySelector(".lang-switch").setAttribute("aria-label", locale === "pt" ? "Idioma" : "Language");
       document.querySelectorAll("[data-lang]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.lang === locale)));
-      document.querySelectorAll("a[href^='/']").forEach((link) => { link.href = SiteI18n.link(link.getAttribute("href")); });
+      homeLinks.forEach(([link, href]) => { link.setAttribute("href", locale === "pt" ? "/pt" + href : href); });
       document.title = locale === "pt" ? "Página não encontrada — Carlos Gutierres" : "Page not found — Carlos Gutierres";
       document.querySelector('meta[name="description"]').content = locale === "pt" ? "Esta página não foi encontrada. Volte ao portfólio de design de produto de Carlos Gutierres." : "This page could not be found. Return to Carlos Gutierres's product design portfolio.";
     }
-    document.querySelectorAll("[data-lang]").forEach((button) => button.addEventListener("click", () => SiteI18n.setLocale(button.dataset.lang)));
-    window.addEventListener("portfolio-language-change", update404);
+    document.querySelectorAll("[data-lang]").forEach((button) => button.addEventListener("click", () => {
+      locale = button.dataset.lang;
+      try { localStorage.setItem(languageKey, locale); } catch (_) { /* storage may be unavailable */ }
+      update404();
+    }));
     update404();
   </script>
 </body>

@@ -1,49 +1,43 @@
-/* Shared language state for the static portfolio pages. */
-(function () {
-  const key = "carlos-portfolio-language";
-  const valid = (value) => value === "en" || value === "pt";
-  const requested = new URLSearchParams(window.location.search).get("lang");
-  let saved = null;
-  try { saved = window.localStorage.getItem(key); } catch (_) { /* storage may be unavailable */ }
-  let locale = valid(requested) ? requested : valid(saved) ? saved :
-    (navigator.language || "en").toLowerCase().startsWith("pt") ? "pt" : "en";
-  if (valid(requested)) {
-    try { window.localStorage.setItem(key, requested); } catch (_) { /* storage may be unavailable */ }
-  }
+/* Language state. Each locale has its own URL (English at /, Portuguese under /pt/).
+   The page is rendered in the URL's language; the EN/PT switch swaps copy in place
+   and moves the address bar to the matching URL. */
+import { useEffect, useState } from "react";
+import { PAGES, localePath } from "./pages.js";
 
-  function applyDocumentLanguage() {
-    document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
-  }
+export const LANGUAGE_KEY = "carlos-portfolio-language";
+let locale = "en";
+let pageId = null;
 
-  function setLocale(next) {
-    if (!valid(next) || next === locale) return;
-    locale = next;
-    try { window.localStorage.setItem(key, next); } catch (_) { /* URL still carries the choice */ }
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", next);
-    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
-    applyDocumentLanguage();
-    window.dispatchEvent(new Event("portfolio-language-change"));
-  }
+export const getLocale = () => locale;
 
-  function link(href) {
-    if (!href || href[0] === "#" || /^(mailto:|tel:)/i.test(href)) return href;
-    const url = new URL(href, window.location.href);
-    if (url.origin !== window.location.origin) return href;
-    url.searchParams.set("lang", locale);
-    return url.pathname + url.search + url.hash;
-  }
+export function initLocale(nextLocale, nextPageId) {
+  locale = nextLocale;
+  pageId = nextPageId;
+}
 
-  function useLocale() {
-    const [value, setValue] = React.useState(locale);
-    React.useEffect(() => {
-      const update = () => setValue(locale);
-      window.addEventListener("portfolio-language-change", update);
-      return () => window.removeEventListener("portfolio-language-change", update);
-    }, []);
-    return value;
-  }
+/* Root-relative internal paths ("/work/coral.html", "/#work") get the current locale prefix. */
+export const link = (href) => localePath(href, locale);
 
-  applyDocumentLanguage();
-  window.SiteI18n = { getLocale: () => locale, setLocale, link, useLocale };
-})();
+export function setLocale(next) {
+  if ((next !== "en" && next !== "pt") || next === locale) return;
+  locale = next;
+  try { window.localStorage.setItem(LANGUAGE_KEY, next); } catch (_) { /* storage may be unavailable */ }
+  const page = PAGES[pageId];
+  if (page) {
+    window.history.replaceState(window.history.state, "", localePath(page.path, next) + window.location.hash);
+    document.title = page.title[next];
+    document.querySelector('meta[name="description"]')?.setAttribute("content", page.description[next]);
+  }
+  document.documentElement.lang = next === "pt" ? "pt-BR" : "en";
+  window.dispatchEvent(new Event("portfolio-language-change"));
+}
+
+export function useLocale() {
+  const [value, setValue] = useState(locale);
+  useEffect(() => {
+    const update = () => setValue(locale);
+    window.addEventListener("portfolio-language-change", update);
+    return () => window.removeEventListener("portfolio-language-change", update);
+  }, []);
+  return value;
+}

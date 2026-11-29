@@ -6,24 +6,39 @@ I design and build digital products end to end: interface, front end, back end a
 
 **Live:** [jotagutierres.github.io](https://jotagutierres.github.io)
 
-Built as a single-page static site with React (via Babel Standalone) + custom CSS.
-No build step — every file in this repo is what ships to the browser.
+Static site with React + custom CSS. Every page is pre-rendered to HTML at build
+time (English at `/`, Portuguese at `/pt/`) and hydrated in the browser.
 
 ## Stack
 
-- HTML · CSS · React (inline JSX, transpiled in-browser via `@babel/standalone`)
+- HTML · CSS · React 18 (JSX in `src/`, bundled with esbuild, pre-rendered with `react-dom/server`)
 - Google Fonts — Inter Tight, Instrument Serif, JetBrains Mono
-- Zero dependencies, zero build pipeline
+- GitHub Pages serves the repo root, so generated files are committed
+
+## Development
+
+```
+npm install
+npm run build     # bundles JS, pre-renders all pages, writes sitemap.xml + robots.txt
+npm run assets    # WebP covers, OG cards, favicons (run after build; needs Chrome)
+npm run preview   # local server on http://localhost:8080
+```
+
+Edit components and content in `src/`, then run `npm run build` and commit the output.
+Page titles and descriptions live in `src/pages.js`.
 
 ## Structure
 
 ```
-index.html          → main portfolio page
+src/                → React components, content, i18n, page registry
+scripts/            → build, assets and preview scripts
+index.html, work/   → generated English pages
+pt/                 → generated Portuguese pages
+assets/             → generated JS bundles
 styles.css          → global design tokens + sections
-case-study.css      → shared styles for /work/* pages
-src/                → JSX components (loaded via <script type="text/babel">)
-work/               → individual case study pages
-images/             → portrait + assets
+case-study.css      → shared styles for case pages
+images/             → portrait, WebP covers, OG cards
+404.html            → hand-written not-found page (noindex)
 ```
 
 ## Case studies

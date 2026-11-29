@@ -1,11 +1,14 @@
-/* global React, PROJECTS, EXPERIENCE, EDUCATION, CLIENTS, ArrowUpRight */
+import { PROJECTS, EXPERIENCE, EDUCATION, CLIENTS } from "./data.jsx";
+import { ArrowUpRight } from "./primitives.jsx";
+import { link, useLocale } from "./i18n.js";
+import { coverImage, PORTRAIT } from "./images.js";
 
 const LINKEDIN = "https://www.linkedin.com/in/carlosgutierres-productdesign-ux/";
 const EMAIL = "gutierres7j@outlook.com";
 
 /* ============== HERO ============== */
-function Hero() {
-  const pt = SiteI18n.useLocale() === "pt";
+export function Hero() {
+  const pt = useLocale() === "pt";
   const latest = PROJECTS[0];
   return (
     <header className="hero">
@@ -13,7 +16,7 @@ function Hero() {
       <h1 className="hero__title">
         <span className="mask-line"><span>Product</span></span>
         <span className="mask-line -indent"><span>
-          <span className="hero__face"><img src="images/carlos.jpg" alt="" width="520" height="520" /></span>
+          <span className="hero__face"><img src={PORTRAIT} alt="" width="520" height="520" /></span>
           <span className="serif">engineer</span>
         </span></span>
         <span className="mask-line -sub"><span><span className="serif">+</span> design engineer</span></span>
@@ -41,7 +44,7 @@ function Hero() {
           </div>
         </div>
 
-        <a href={SiteI18n.link(latest.href)} className="hero__latest">
+        <a href={link(latest.href)} className="hero__latest">
           <span className="k">{pt ? "Estudo de caso mais recente" : "Latest case study"}</span>
           <span className="t">{latest.name} <ArrowUpRight size={18} /></span>
           <span className="m">
@@ -54,8 +57,8 @@ function Hero() {
 }
 
 /* ============== WORK ============== */
-function Work() {
-  const pt = SiteI18n.useLocale() === "pt";
+export function Work() {
+  const pt = useLocale() === "pt";
   return (
     <section id="work" className="section" aria-labelledby="work-title">
       <div className="section__head">
@@ -66,11 +69,11 @@ function Work() {
         {PROJECTS.map((project) => { const p = pt ? { ...project, ...project.pt } : project; return (
           <a
             key={p.id}
-            href={SiteI18n.link(p.href)}
+            href={link(p.href)}
             className="work__row"
           >
             <span className="thumb" aria-hidden="true">
-              <img src={p.image} alt="" loading="lazy" decoding="async" />
+              <img {...coverImage(p.image, "(max-width: 900px) min(640px, 100vw), 640px")} alt={p.imageAlt} loading="lazy" decoding="async" />
             </span>
             <span className="name">{p.name}</span>
             <span className="desc">{p.desc}</span>
@@ -87,8 +90,8 @@ function Work() {
 }
 
 /* ============== ABOUT ============== */
-function About() {
-  const pt = SiteI18n.useLocale() === "pt";
+export function About() {
+  const pt = useLocale() === "pt";
   return (
     <section id="about" className="section" aria-labelledby="about-title">
       <div className="section__head">
@@ -98,7 +101,7 @@ function About() {
       <div className="about">
         <div className="about__portrait">
           <img
-            src="images/carlos.jpg"
+            src={PORTRAIT}
             alt={pt ? "Retrato de Carlos Gutierres" : "Portrait of Carlos Gutierres"}
             width="520" height="520"
             loading="lazy"
@@ -160,8 +163,8 @@ function About() {
 }
 
 /* ============== EXPERIENCE ============== */
-function Experience() {
-  const pt = SiteI18n.useLocale() === "pt";
+export function Experience() {
+  const pt = useLocale() === "pt";
   return (
     <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="section__head">
@@ -195,8 +198,8 @@ function Experience() {
 }
 
 /* ============== CLIENTS ============== */
-function Clients() {
-  const pt = SiteI18n.useLocale() === "pt";
+export function Clients() {
+  const pt = useLocale() === "pt";
   return (
     <section className="clients" aria-labelledby="clients-title">
       <h2 id="clients-title" className="clients__title">{pt ? "Marcas com quem trabalhei" : "Brands I've worked with"}</h2>
@@ -208,8 +211,8 @@ function Clients() {
 }
 
 /* ============== CONTACT ============== */
-function Contact() {
-  const pt = SiteI18n.useLocale() === "pt";
+export function Contact() {
+  const pt = useLocale() === "pt";
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" className="contact__title">
@@ -243,4 +246,3 @@ function Contact() {
   );
 }
 
-Object.assign(window, { Hero, Work, About, Experience, Clients, Contact });

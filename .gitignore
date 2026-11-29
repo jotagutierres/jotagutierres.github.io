@@ -1,2 +1,4 @@
 .playwright-cli/
 .impeccable/review/
+node_modules/
+.cache/
