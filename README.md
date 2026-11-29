@@ -27,6 +27,15 @@ npm run preview   # local server on http://localhost:8080
 Edit components and content in `src/`, then run `npm run build` and commit the output.
 Page titles and descriptions live in `src/pages.js`.
 
+## Publishing
+
+GitHub Pages serves the `main` branch root as-is; it does not run npm. To publish:
+
+1. `npm run build` (and `npm run assets` if covers, OG text or icons changed)
+2. Commit `src/` together with the generated files (`git add -A`, leaving out personal
+   notes): `index.html`, `work/`, `pt/`, `assets/`, `sitemap.xml`, `robots.txt`, `images/`
+3. Push to `main`, wait for the "pages build and deployment" run, then check the live site
+
 ## Structure
 
 ```
